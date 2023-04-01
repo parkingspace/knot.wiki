@@ -73,16 +73,54 @@ Naming branches is an important part of trunk based development, as it helps to 
 # Workflow
 
 ```mermaid
+%%{ init: { 'flowchart': { 'curve': 'basis' } } }%%
 flowchart TD;
-  A[Start] --> B(Get latest changes from the trunk);
-  B --> C(Create new feature branch);
-  C --> D(Implement new feature);
-  D --> E(Commit changes locally);
-  E --> F(Rebase branch onto trunk);
-  F --> G(Test changes);
-  G -- Changes OK --> H(Merge branch into the trunk);
-  H --> I(Push changes to remote repository);
-  G -- Changes not OK --> C
+  classDef devColor fill:#bfd6ff,stroke:#bfd6ff;
+  classDef ciColor fill:#dce8e0,stroke:#dce8e0;
+  classDef opColor fill:#f7eeb7,stroke:#f7eeb7;
+  classDef feColor fill:#f5e0ff,stroke:#f5e0ff;
+
+  subgraph Development
+    A1[Create Branch]:::devColor --> A2(Checkout):::devColor;
+    A2 --> A3(Code Changes):::devColor;
+    A3 --> A4{fas:fa-vial Unit Tests}:::devColor;
+    A4 -->|Pass| A5[Create Pull Request]:::devColor;
+    A4 -->|Fail| A3;
+    A5 --> A6{fas:fa-code-branch Code Review}:::devColor;
+    A6 -->|Approved| A7(Merge to Main):::devColor;
+    A6 -->|Changes Requested| A5;
+    A7 --> A8[Build & Deploy to Dev]:::devColor;
+  end
+
+  subgraph CI/CD
+    B1[Github Actions: Build & Test]:::ciColor --> B2{Pass or Fail?}:::ciColor;
+    B2 -->|Pass| B3[Deploy to Staging];
+    B2 -->|Fail| B4[Notify Developers];
+    B3 --> B5[Manual Testing]:::devColor;
+    B5 --> B6{Pass or Fail?}:::ciColor;
+    B6 -->|Pass| B7[Deploy to Production];
+    B6 -->|Fail| B4;
+   
+    style B3 fill:#ceebd9;
+    style B4 fill:#ffa09e;
+    style B5 fill:#6CB6FF;
+    style B7 fill:#b7f7ad;
+  end
+
+  subgraph Operations
+    C1[fas:fa-chart-line Monitor Performance]:::opColor --> C2[fas:fa-comments Collect Feedback]:::opColor;
+    C2 --> C3[fas:fa-wrench Make Improvements]:::opColor;
+  end
+
+  subgraph Feedback Loop
+    D1[fas:fa-user User Feedback]:::feColor --> D2[fas:fa-clipboard-list Product Backlog]:::feColor;
+    D2 -->|Prioritize| D3{fas:fa-calendar-alt Sprint Planning}:::feColor;
+    D3 --> D4[Development]:::devColor;
+  end
+
+  A8 --> B1;
+  B4 --> C1;
+  C3 --> D1;
 ```
 # TL;DR
 
