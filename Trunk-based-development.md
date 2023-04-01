@@ -73,49 +73,39 @@ Naming branches is an important part of trunk based development, as it helps to 
 # Workflow
 
 ```mermaid
-%%{ init: { 'flowchart': { 'curve': 'basis' } } }%%
+%%{ init: { 'flowchart': { 'theme': 'default',  'curve': 'basis' } } }%%
 flowchart TD;
-  classDef devColor fill:#bfd6ff,stroke:#bfd6ff;
-  classDef ciColor fill:#dce8e0,stroke:#dce8e0;
-  classDef opColor fill:#f7eeb7,stroke:#f7eeb7;
-  classDef feColor fill:#f5e0ff,stroke:#f5e0ff;
-
   subgraph Development
-    A1[Create Branch]:::devColor --> A2(Checkout):::devColor;
-    A2 --> A3(Code Changes):::devColor;
-    A3 --> A4{fas:fa-vial Unit Tests}:::devColor;
-    A4 -->|Pass| A5[Create Pull Request]:::devColor;
+    A1[Create Branch: feature-1234] --> A2(Checkout);
+    A2 --> A3(Code Changes);
+    A3 --> A4{<i class="fas fa-vial"></i> Unit Tests};
+    A4 -->|Pass| A5[Create Pull Request];
     A4 -->|Fail| A3;
-    A5 --> A6{fas:fa-code-branch Code Review}:::devColor;
-    A6 -->|Approved| A7(Merge to Main):::devColor;
+    A5 --> A6{<i class="fas fa-code-branch"></i> Code Review};
+    A6 -->|Approved| A7(Merge to Main);
     A6 -->|Changes Requested| A5;
-    A7 --> A8[Build & Deploy to Dev]:::devColor;
+    A7 --> A8[Build & Deploy to Dev];
   end
 
   subgraph CI/CD
-    B1[Github Actions: Build & Test]:::ciColor --> B2{Pass or Fail?}:::ciColor;
+    B1[Github Actions: Build & Test] --> B2{Pass or Fail?};
     B2 -->|Pass| B3[Deploy to Staging];
     B2 -->|Fail| B4[Notify Developers];
-    B3 --> B5[Manual Testing]:::devColor;
-    B5 --> B6{Pass or Fail?}:::ciColor;
+    B3 --> B5[Manual Testing];
+    B5 --> B6{Pass or Fail?};
     B6 -->|Pass| B7[Deploy to Production];
     B6 -->|Fail| B4;
-   
-    style B3 fill:#ceebd9;
-    style B4 fill:#ffa09e;
-    style B5 fill:#6CB6FF;
-    style B7 fill:#b7f7ad;
   end
 
   subgraph Operations
-    C1[fas:fa-chart-line Monitor Performance]:::opColor --> C2[fas:fa-comments Collect Feedback]:::opColor;
-    C2 --> C3[fas:fa-wrench Make Improvements]:::opColor;
+    C1[<i class="fas fa-chart-line"></i> Monitor Performance] --> C2[<i class="fas fa-comments"></i> Collect Feedback];
+    C2 --> C3[<i class="fas fa-wrench"></i> Make Improvements];
   end
 
   subgraph Feedback Loop
-    D1[fas:fa-user User Feedback]:::feColor --> D2[fas:fa-clipboard-list Product Backlog]:::feColor;
-    D2 -->|Prioritize| D3{fas:fa-calendar-alt Sprint Planning}:::feColor;
-    D3 --> D4[Development]:::devColor;
+    D1[<i class="fas fa-user"></i> User Feedback] --> D2[<i class="fas fa-clipboard-list"></i> Product Backlog];
+    D2 -->|Prioritize| D3{<i class="fas fa-calendar-alt"></i> Sprint Planning};
+    D3 --> D4[Development];
   end
 
   A8 --> B1;
