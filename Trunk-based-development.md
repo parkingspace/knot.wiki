@@ -73,20 +73,17 @@ Naming branches is an important part of trunk based development, as it helps to 
 # Workflow
 
 ```mermaid
-graph LR;
-A[Developer Works on Monorepo (Trunk)] --> B(TurboRepo);
-B --> C(Continuous Integration (CI));
-C --> D{Build/Test/Deploy?};
-D --> E[GitHub Action];
-E --> F(Release);
+flowchart TD;
+  A[Start] --> B(Get latest changes from the trunk);
+  B --> C(Create new feature branch);
+  C --> D(Implement new feature);
+  D --> E(Commit changes locally);
+  E --> F(Rebase branch onto trunk);
+  F --> G(Test changes);
+  G -- Changes OK --> H(Merge branch into the trunk);
+  H --> I(Push changes to remote repository);
+  G -- Changes not OK --> C
 ```
-
-1. A developer works on the monorepo (trunk branch) using their preferred development environment.
-2. TurboRepo indexes and manages the codebase, providing high-performance search, dependency analysis, and code review integrations.
-3. Continuous integration (CI) tools monitor the monorepo, running builds, tests, and deployments when code changes are detected.
-4. Depending on the result of the build/test/deploy process, a GitHub Action is triggered.
-5. If the GitHub Action is successful, a new release is created and deployed to the appropriate environment.
-
 # TL;DR
 
 Trunk based development with monorepos is a software development approach that encourages collaboration and continuous integration. Building a trunk based development workflow involves identifying the trunk branch, implementing automated testing and build processes, and determining code review and deployment processes. Teams should use branching strategies to track features or issues, and choose tooling options to ensure high performance and ease of use.
