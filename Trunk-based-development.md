@@ -73,13 +73,12 @@ Naming branches is an important part of trunk based development, as it helps to 
 # Workflow
 
 ```mermaid
-graph LR
-
-A[Developer Works on Monorepo (Trunk)] --> B(TurboRepo)
-B --> C(Continuous Integration (CI))
-C --> D{Build/Test/Deploy?}
-D --> E[GitHub Action]
-E --> F(Release)
+graph LR;
+A[Developer Works on Monorepo (Trunk)] --> B(TurboRepo);
+B --> C(Continuous Integration (CI));
+C --> D{Build/Test/Deploy?};
+D --> E[GitHub Action];
+E --> F(Release);
 ```
 
 1. A developer works on the monorepo (trunk branch) using their preferred development environment.
