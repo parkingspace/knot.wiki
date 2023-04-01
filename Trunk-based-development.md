@@ -1,55 +1,97 @@
 
 > ### "Branches create distance between developers and we do not want that"
 > — Frank Compagner, Guerrilla Games
-# Summary
 
-This article explains why trunk based development with monorepos is becoming a popular approach in software development. It will also detail the steps to building a trunk based development workflow, from branching strategies to tooling.
+# Why and when?
 
-# Why
+## Why to do trunk based development?
 
-## mono-repo?
+1. Speed up development: With all developers working on the same branch, trunk based development can speed up development cycles, allowing teams to deliver features and bug fixes more quickly.
 
-A monorepo is a software development concept where all the code for an organization is stored in a single repository. It can provide several benefits over a multi-repo approach, such as simplified dependency management, easier code reuse, and improved code visibility across teams.
+2. Reduce risk: By integrating code changes frequently, teams can reduce the risk of merge conflicts or issues with dependencies, making it easier to identify issues and fix them quickly.
 
-## trunk based development?
+3. Promote collaboration: Trunk based development encourages collaboration among team members, as all developers work on the same codebase. This can lead to better code quality and faster development cycles.
 
-Trunk based development is a software development approach where all developers work on the same branch, known as the "trunk". This approach promotes continuous integration and delivery, reduces merge conflicts, and encourages collaboration among team members.
-# How
+4. Simplify release management: With a single branch for all code changes, release management becomes simpler and less error-prone. Teams can ensure that the codebase is always in a releasable state, reducing the risk of issues in production.
 
-## build a trunk based development workflow
+5. Reduce technical debt: By integrating code changes frequently, teams can prevent technical debt from building up over time. This ensures that the codebase remains clean and maintainable, making it easier to add new features or make changes in the future.
 
-Building a trunk based development workflow involves several key steps, such as identifying the trunk branch, ensuring automated testing and build processes, and determining code review and deployment processes. Teams should also consider tooling options for monitoring and detecting issues such as code quality and performance.
+## When to do trunk based development?
 
-## branch with trunk based development
+Trunk based development is suitable for teams that want to improve their software development process by delivering features and bug fixes more quickly, reducing merge conflicts, promoting collaboration, and simplifying release management. Other factors that make trunk based development a good fit include:
 
-While all developers work on the trunk branch, it is important to have a branching strategy for feature development or issue tracking. Branches should be kept short-lived and merged back into the trunk branch as soon as possible to avoid conflicts.
+1. Large teams: Trunk based development works well for large teams that have multiple developers working on the same codebase.
 
-## trunk based development with turborepo?
+2. Agile methodologies: Trunk based development is well-suited to agile methodologies, such as Scrum, Kanban, or Lean.
 
-TurboRepo is a tool designed to make managing monorepos easier. It provides features such as high performance indexing and search, dependency analysis, and code review integrations.
+3. Small code changes: Trunk based development works best when developers make small code changes frequently, rather than large, infrequent changes.
 
-## trunk based development with gitflow?
+4. Continuous integration and delivery: Trunk based development requires continuous integration and delivery to ensure that code changes are tested and delivered quickly.
 
-Gitflow is a branching model that can be adapted to work with trunk based development. It involves using a permanent "develop" branch instead of a master branch and maintaining feature or issue branches from it.
+# Principles
 
-## mono-repo with trunk based development?
+1. Continuous integration: Trunk based development requires teams to integrate their code frequently, ideally multiple times per day. This helps to reduce the risk of merge conflicts and ensures that the codebase is always in a releasable state.
 
-Combining a monorepo with trunk based development requires careful planning and execution. Teams should establish consistent coding styles and architecture to avoid conflicts or issues with dependencies. Tooling options such as IDEs or automation pipelines should be chosen to ensure high performance and ease of use.
+2. Keep branches short-lived: While teams can create feature branches for specific features or issues, these branches should be kept short-lived and merged back into the trunk branch as soon as possible. Long-lived branches can lead to merge fatigue, making it harder to integrate code into the main branch.
 
-Here's a sample diagram of a monorepo workflow with trunk based development:
+3. Encourage collaboration: With all developers working on the same branch, trunk based development encourages collaboration among team members. Teams can review each other's code, provide feedback, and identify issues more quickly.
+
+4. Automate testing and deployment: With continuous integration in place, it is essential to automate testing and deployment processes to ensure that code changes are tested and delivered quickly.
+
+5. Monitor and measure: Teams should monitor code quality and performance, using tools such as code analysis or observability platforms. This helps to identify issues early and ensures that the codebase remains stable and maintainable.
+
+# Rules to follow
+
+1. Integrate code frequently: Code should be integrated frequently, ideally multiple times per day. This ensures that code changes are small and easy to merge, reducing the likelihood of merge conflicts.
+
+2. Keep the trunk branch releasable: The trunk branch should always be in a releasable state, with all tests passing and any build or deployment issues resolved. This ensures that the codebase is always ready for release.
+
+3. Keep branches short-lived: While teams can create feature branches for specific features or issues, these branches should be kept short-lived and merged back into the trunk branch as soon as possible. Long-lived branches can lead to merge fatigue, making it harder to integrate code into the main branch.
+
+4. Use feature toggles: Feature toggles can be used to enable or disable functionality without having to merge back code changes. This can help to reduce the risk of breaking changes and make it easier to roll back changes if needed.
+
+5. Monitor and measure: Teams should monitor code quality and performance, using tools such as code analysis or observability platforms. This helps to identify issues early and ensures that the codebase remains stable and maintainable.
+
+6. Practice code reviews: Code reviews are an essential part of trunk based development, providing an opportunity for team members to review each other's code, provide feedback, and identify issues more quickly.
+
+7. Automate testing and deployment: With continuous integration in place, it is essential to automate testing and deployment processes to ensure that code changes are tested and delivered quickly.
+
+# Naming branches
+
+Naming branches is an important part of trunk based development, as it helps to identify the purpose of each branch and its relation to the trunk branch. Here are some guidelines for naming branches in a trunk based development environment:
+
+1. Use descriptive names: Branch names should be descriptive and easy to understand, so that team members can quickly identify the purpose of each branch. Use names that convey information about the feature or issue being addressed.
+
+2. Follow a consistent naming convention: Consistency is important when naming branches, as it helps to make the branch structure easier to follow. Consider using a naming convention that includes information such as the type of branch (feature or bugfix), the ID of the issue being addressed, and the name of the developer working on the branch.
+
+3. Avoid long branch names: While descriptive names are important, it's also important to keep branch names concise. Avoid using overly long names that may be difficult to remember or type.
+
+4. Use slashes to show hierarchy: If your project has a complex branch structure with multiple levels of branching, consider using slashes to show the hierarchy of branches. For example, a feature branch for a specific feature may be named "feature/add-new-functionality", indicating that it is a feature branch and that it is related to a specific functionality.
+
+5. Don't use special characters: Avoid using special characters, such as spaces, underscores, or hyphens, in branch names. These can cause issues when working with some tools and can make branch names difficult to read.
+
+# Workflow
 
 ```mermaid
 graph LR
-A[Monorepo] --> B[Trunk branch]
-A --> C[Feature/Issue branches]
-C --> D{Develop on feature branches}
-D --> B
+
+A[Developer Works on Monorepo (Trunk)] --> B(TurboRepo)
+B --> C(Continuous Integration (CI))
+C --> D{Build/Test/Deploy?}
+D --> E[GitHub Action]
+E --> F(Release)
 ```
 
-# References
-
-[trunkbaseddev](https://trunkbaseddevelopment.com)
+1. A developer works on the monorepo (trunk branch) using their preferred development environment.
+2. TurboRepo indexes and manages the codebase, providing high-performance search, dependency analysis, and code review integrations.
+3. Continuous integration (CI) tools monitor the monorepo, running builds, tests, and deployments when code changes are detected.
+4. Depending on the result of the build/test/deploy process, a GitHub Action is triggered.
+5. If the GitHub Action is successful, a new release is created and deployed to the appropriate environment.
 
 # TL;DR
 
 Trunk based development with monorepos is a software development approach that encourages collaboration and continuous integration. Building a trunk based development workflow involves identifying the trunk branch, implementing automated testing and build processes, and determining code review and deployment processes. Teams should use branching strategies to track features or issues, and choose tooling options to ensure high performance and ease of use.
+
+# References
+
+[trunkbaseddev](https://trunkbaseddevelopment.com)
