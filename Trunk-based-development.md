@@ -73,21 +73,17 @@ Naming branches is an important part of trunk based development, as it helps to 
 # Workflow
 
 ```mermaid
-%%{ init: { 'flowchart': { 'theme': 'default',  'curve': 'basis' } } }%%
+%%{ init: { 'flowchart': { 'theme': 'forest',  'curve': 'basis' } } }%%
 flowchart TD;
-  subgraph Development
-    A1[Create Branch] --> A2(Checkout);
-    A2 --> A3(Code Changes);
+    A0(((Ok Let's code))) --> A1[Checkout Branch feature/something]
+    A1 --> A3(Code Changes);
     A3 --> A4{fas:fa-vial Unit Tests};
     A4 -->|Pass| A5[Create Pull Request];
     A4 -->|Fail| A3;
     A5 --> A6{fas:fa-code-branch Code Review};
     A6 -->|Approved| A7(Merge to Main);
-    A6 -->|Changes Requested| A5;
-    A7 --> A8[Build & Deploy to Dev];
-  end
-
-  subgraph CI/CD
+    A6 -->|Request changes| A5;
+    
     B1[Github Actions: Build & Test] --> B2{Pass or Fail?};
     B2 -->|Pass| B3[Deploy to Staging];
     B2 -->|Fail| B4[Notify Developers];
@@ -96,26 +92,17 @@ flowchart TD;
     B6 -->|Pass| B7[Deploy to Production];
     B6 -->|Fail| B4;
    
-    style B3 fill:#739480;
-    style B4 fill:#c26e6d;
-    style B5 fill:#4e7aa6;
-    style B7 fill:#719e6a;
-  end
-
-  subgraph Operations
     C1[fas:fa-chart-line Monitor Performance] --> C2[fas:fa-comments Collect Feedback];
     C2 --> C3[fas:fa-wrench Make Improvements];
-  end
-
-  subgraph Feedback Loop
+  
     D1[fas:fa-user User Feedback]:::feColor --> D2[fas:fa-clipboard-list Product Backlog]:::feColor;
     D2 -->|Prioritize| D3{fas:fa-calendar-alt Sprint Planning}:::feColor;
-    D3 --> D4[Development];
-  end
-
-  A8 --> B1;
-  B4 --> C1;
-  C3 --> D1;
+    
+    D3 --> A0;
+    A7 --> B1;
+    B7 --> C1;
+    B4 --> D2;
+    C3 --> D1;
 ```
 # TL;DR
 
