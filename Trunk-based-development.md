@@ -96,10 +96,10 @@ flowchart TD;
     B6 -->|Pass| B7[Deploy to Production];
     B6 -->|Fail| B4;
    
-    style B3 fill:#ceebd9;
-    style B4 fill:#ffa09e;
-    style B5 fill:#6CB6FF;
-    style B7 fill:#b7f7ad;
+    style B3 fill:#739480;
+    style B4 fill:#c26e6d;
+    style B5 fill:#4e7aa6;
+    style B7 fill:#719e6a;
   end
 
   subgraph Operations
